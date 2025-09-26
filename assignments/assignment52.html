@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 52 - Single Page Sections</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{display:flex;margin:0;font-family:Arial}
+    nav{position:sticky;top:0;height:100vh;width:200px;background:#f0f0f0;padding:16px}
+    main{flex:1;padding:20px}
+    section{padding:60px 0;border-bottom:1px solid #eee}
+    @media(max-width:800px){nav{display:none}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#one">One</a><br>
+    <a href="#two">Two</a><br>
+    <a href="#three">Three</a>
+  </nav>
+  <main>
+    <section id="one"><h2>Section One</h2><p>Content.</p></section>
+    <section id="two"><h2>Section Two</h2><p>Content.</p></section>
+    <section id="three"><h2>Section Three</h2><p>Content.</p></section>
+  </main>
+</body>
+</html>

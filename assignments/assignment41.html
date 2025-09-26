@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 41 - Product Page</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial;margin:0;padding:20px;background:#f5f7fb}
+    .product{display:flex;gap:24px;max-width:1000px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .gallery img{width:320px;border-radius:8px}
+    .info{flex:1}
+    .price{font-size:24px;color:#c0392b;margin:8px 0}
+    .qty{width:60px}
+    .btn{background:#2b8cff;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="product" role="region" aria-label="Product">
+    <div class="gallery">
+      <img id="mainImage" src="https://via.placeholder.com/640x400?text=Product+Image" alt="Product image">
+      <div>
+        <img src="https://via.placeholder.com/120?text=1" alt="Thumb 1" style="width:60px;cursor:pointer" onclick="swap(this)">
+        <img src="https://via.placeholder.com/120?text=2" alt="Thumb 2" style="width:60px;cursor:pointer" onclick="swap(this)">
+        <img src="https://via.placeholder.com/120?text=3" alt="Thumb 3" style="width:60px;cursor:pointer" onclick="swap(this)">
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>Sample Product Title</h1>
+      <p>Short description of the product. Clean, responsive, and accessible layout for a single product page.</p>
+      <div class="price" aria-live="polite">$49.99</div>
+      <label for="qty">Quantity</label>
+      <input id="qty" class="qty" type="number" min="1" value="1" aria-label="Quantity">
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="addToCart()">Add to Cart</button>
+        <button class="btn" style="background:#2ecc71" onclick="buyNow()">Buy Now</button>
+      </div>
+      <div id="cartMsg" style="margin-top:12px;color:#2d7a2d" role="status"></div>
+    </div>
+  </div>
+
+  <script>
+    function swap(el){ document.getElementById("mainImage").src = el.src.replace('120','640x400'); }
+    function addToCart(){
+      const q = document.getElementById("qty").value;
+      document.getElementById("cartMsg").textContent = q + " item(s) added to cart.";
+    }
+    function buyNow(){
+      alert("Proceed to checkout (demo).");
+    }
+  </script>
+</body>
+</html>

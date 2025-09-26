@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 46 - Custom Video Player</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    .player{max-width:700px;margin:20px auto;background:#111;padding:12px;border-radius:8px;color:#fff}
+    video{width:100%;display:block}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="player">
+    <video id="v" src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
+    <div class="controls">
+      <button onclick="v.play()">Play</button>
+      <button onclick="v.pause()">Pause</button>
+      <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="1"></label>
+      <span id="time"></span>
+    </div>
+  </div>
+
+  <script>
+    const v = document.getElementById('v');
+    document.getElementById('vol').addEventListener('input', e=>v.volume = e.target.value);
+    v.addEventListener('timeupdate', ()=>document.getElementById('time').textContent = Math.floor(v.currentTime) + 's');
+  </script>
+</body>
+</html>

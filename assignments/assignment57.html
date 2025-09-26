@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 57 - File Upload</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>.u{border:2px dashed #bbb;padding:20px;text-align:center;border-radius:8px;cursor:pointer}</style>
+</head>
+<body>
+  <h1>Custom Upload</h1>
+  <label class="u" id="box">Click to choose file<input id="file" type="file" style="display:none"></label>
+  <p id="name"></p>
+  <script>
+    const box=document.getElementById('box'), file=document.getElementById('file'), name=document.getElementById('name');
+    box.addEventListener('click', ()=>file.click());
+    file.addEventListener('change', ()=>name.textContent = file.files[0]?.name || '');
+  </script>
+</body>
+</html>

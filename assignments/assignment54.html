@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 54 - Dark Mode Toggle</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{--bg:#fff;--text:#111}
+    [data-theme='dark']{--bg:#111;--text:#eee}
+    body{background:var(--bg);color:var(--text);font-family:Arial;padding:20px}
+    .btn{padding:8px 12px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <button class="btn" onclick="toggle()">Toggle Dark Mode</button>
+  <h1>Dark Mode Demo</h1>
+  <script>
+    function toggle(){
+      const t = document.documentElement.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    }
+  </script>
+</body>
+</html>

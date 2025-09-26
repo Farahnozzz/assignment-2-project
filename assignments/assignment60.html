@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 60 - Drag and Drop</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    #source,#target{min-height:120px;border:2px dashed #aaa;padding:12px;border-radius:8px}
+    .card{background:#fff;padding:8px;margin:8px;border-radius:6px;cursor:grab}
+  </style>
+</head>
+<body>
+  <h1>Drag and Drop (accessible)</h1>
+  <div id="source" aria-label="Draggable items" role="list">
+    <div class="card" draggable="true" tabindex="0" role="listitem">Item A</div>
+    <div class="card" draggable="true" tabindex="0" role="listitem">Item B</div>
+  </div>
+  <h3>Drop Here</h3>
+  <div id="target" aria-label="Drop zone" role="region"></div>
+
+  <script>
+    let dragged = null;
+    document.querySelectorAll('.card').forEach(c=>{
+      c.addEventListener('dragstart', e=>dragged=c);
+      c.addEventListener('keydown', e=>{ if(e.key==='Enter'){ document.getElementById('target').appendChild(c); }});
+    });
+    const target=document.getElementById('target');
+    target.addEventListener('dragover', e=>e.preventDefault());
+    target.addEventListener('drop', e=>{ e.preventDefault(); if(dragged) target.appendChild(dragged); });
+  </script>
+</body>
+</html>

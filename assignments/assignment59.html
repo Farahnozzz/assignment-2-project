@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 59 - Localization</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>body{font-family:Arial;padding:16px}</style>
+</head>
+<body>
+  <select id="lang"><option value="en">English</option><option value="ru">Русский</option></select>
+  <h1 id="title">Hello</h1>
+  <p id="desc">Welcome to the localized page.</p>
+
+  <script>
+    const t = { en:{title:'Hello',desc:'Welcome to the localized page.'}, ru:{title:'Привет',desc:'Добро пожаловать на локализованную страницу.'} };
+    document.getElementById('lang').addEventListener('change', e=>{
+      const val=e.target.value; document.documentElement.lang = val;
+      document.getElementById('title').textContent = t[val].title;
+      document.getElementById('desc').textContent = t[val].desc;
+    });
+  </script>
+</body>
+</html>

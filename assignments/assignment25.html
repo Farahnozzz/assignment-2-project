@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 25 - Image Gallery</title>
+  <style>
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    figure {
+      margin: 0;
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    figcaption {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Responsive Image Gallery</h1>
+  <div class="gallery">
+    <figure>
+      <img src="https://via.placeholder.com/200" alt="Image 1">
+      <figcaption>Image 1</figcaption>
+    </figure>
+    <figure>
+      <img src="https://via.placeholder.com/200" alt="Image 2">
+      <figcaption>Image 2</figcaption>
+    </figure>
+    <figure>
+      <img src="https://via.placeholder.com/200" alt="Image 3">
+      <figcaption>Image 3</figcaption>
+    </figure>
+    <figure>
+      <img src="https://via.placeholder.com/200" alt="Image 4">
+      <figcaption>Image 4</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

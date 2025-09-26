@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 53 - Complex Form</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>.err{color:#c0392b;font-size:14px}</style>
+</head>
+<body>
+  <form id="form">
+    <label>Date of birth: <input type="date" id="dob" required></label><div id="errDob" class="err"></div><br>
+    <label>Range (0-100): <input type="range" id="r" min="0" max="100" value="50"></label><span id="rval">50</span><br>
+    <label>Favorite color: <input type="color" id="c"></label><br><br>
+    <button>Submit</button>
+  </form>
+
+  <script>
+    const dob=document.getElementById('dob'), errDob=document.getElementById('errDob'), r=document.getElementById('r'), rval=document.getElementById('rval');
+    r.addEventListener('input', ()=>rval.textContent=r.value);
+    document.getElementById('form').addEventListener('submit', e=>{
+      e.preventDefault();
+      errDob.textContent='';
+      if(new Date(dob.value) > new Date()){ errDob.textContent='Date cannot be in the future.'; return; }
+      alert('Form OK (demo).');
+    });
+  </script>
+</body>
+</html>

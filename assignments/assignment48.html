@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 48 - Client Validation</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>form{max-width:600px;margin:20px auto} .error{color:#c0392b}</style>
+</head>
+<body>
+  <form id="f" novalidate>
+    <label>Email: <input type="email" name="email" required></label><span class="error" id="eEmail"></span><br><br>
+    <label>Age: <input type="number" name="age" min="18" max="120" required></label><span class="error" id="eAge"></span><br><br>
+    <button>Submit</button>
+  </form>
+
+  <script>
+    const form=document.getElementById('f');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      let ok=true;
+      const email=form.email; const age=form.age;
+      document.getElementById('eEmail').textContent=''; document.getElementById('eAge').textContent='';
+      if(!email.checkValidity()){ document.getElementById('eEmail').textContent=' Enter a valid email.'; ok=false; }
+      if(!age.checkValidity()){ document.getElementById('eAge').textContent=' Age must be 18+'; ok=false; }
+      if(ok) alert('Form valid! (demo)');
+    });
+  </script>
+</body>
+</html>

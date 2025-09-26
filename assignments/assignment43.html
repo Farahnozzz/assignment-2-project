@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 43 - Blog Layout</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial;margin:0;padding:16px;background:#f4f6f8}
+    .container{display:grid;grid-template-columns:2fr 1fr;gap:16px;max-width:1100px;margin:0 auto}
+    .post{background:#fff;padding:16px;border-radius:8px}
+    .sidebar{background:#fff;padding:16px;border-radius:8px}
+    @media(max-width:800px){.container{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main>
+      <article class="post">
+        <h2>Latest Post</h2>
+        <p>Post excerpt... <a href="#">Read more</a></p>
+      </article>
+      <article class="post">
+        <h2>Another Post</h2>
+        <p>Post excerpt... <a href="#">Read more</a></p>
+      </article>
+    </main>
+    <aside class="sidebar">
+      <h3>About</h3>
+      <p>Sidebar content, tags, recent posts etc.</p>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment 47 - Interactive SVG</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>svg{width:200px;height:200px;display:block;margin:20px}.btn{cursor:pointer}</style>
+</head>
+<body>
+  <h1>Interactive SVG</h1>
+  <svg id="svg" viewBox="0 0 100 100" role="img" aria-label="Interactive graphic">
+    <circle id="c" cx="50" cy="40" r="25" fill="#3498db"></circle>
+    <rect id="r" x="20" y="60" width="60" height="20" fill="#2ecc71"></rect>
+  </svg>
+  <button class="btn" onclick="change()">Change Colors</button>
+
+  <script>
+    function change(){
+      const c = document.getElementById('c'), r = document.getElementById('r');
+      c.setAttribute('fill', c.getAttribute('fill') === '#3498db' ? '#e74c3c' : '#3498db');
+      r.setAttribute('fill', r.getAttribute('fill') === '#2ecc71' ? '#f1c40f' : '#2ecc71');
+    }
+    document.getElementById('svg').addEventListener('mouseover', ()=>document.getElementById('c').setAttribute('fill','#9b59b6'));
+    document.getElementById('svg').addEventListener('mouseout', ()=>document.getElementById('c').setAttribute('fill','#3498db'));
+  </script>
+</body>
+</html>
